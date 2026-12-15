@@ -39,6 +39,23 @@ if (isValid)
 {
     // ========== CALCULATIONS ==========
     decimal netSales = grossSales - returnedProducts;
+    decimal targetAchievement = netSales / monthlyTarget * 100;
+
+    decimal commissionRate = 0;
+    if (targetAchievement >= 150)
+    {
+        commissionRate = 8;
+    }
+    else if (targetAchievement >= 100)
+    {
+        commissionRate = 5;
+    }
+    else if (targetAchievement >= 50)
+    {
+        commissionRate = 2;
+    }
+
+    decimal originalCommission = netSales * commissionRate / 100;
 
     // ========== REPORT ==========
     Console.WriteLine(employeeName);
